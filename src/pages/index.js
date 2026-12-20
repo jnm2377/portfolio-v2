@@ -4,11 +4,6 @@ import { useThemePreference } from '../components/ThemePreference';
 import { useLanguagePreference } from '../components/LanguagePreference';
 import cx from 'classnames';
 import {
-  TextArea,
-  FormGroup,
-  TextInput,
-  Stack,
-  Button,
   Layer,
   ClickableTile,
   Link,
@@ -20,7 +15,6 @@ import {
   LogoGithub,
   LogoInstagram,
   LogoMedium,
-  LogoTwitter,
   LogoLinkedin,
 } from '@carbon/react/icons';
 import Translator from '../components/Translator';
