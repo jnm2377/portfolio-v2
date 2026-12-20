@@ -231,7 +231,7 @@ export default function BlogIndex({ posts }) {
           <div className="center-content">
             <Translator>
               <div>
-                <h4>Subscribe to my posts</h4>
+                <h3>Subscribe to my posts</h3>
                 <p>
                   If you like reading what I write and want to get notified when
                   I share something new, follow me on{' '}
@@ -240,7 +240,13 @@ export default function BlogIndex({ posts }) {
                 </p>
               </div>
               <div>
-                <h4>Suscribete a mi blog</h4>
+                <h3>Suscribete a mi blog</h3>
+                <p>
+                  Si te gusta leer lo que escribo y quieres recibir una
+                  notificación cada vez que comparta algo nuevo, sígueme en{' '}
+                  <Link href="https://medium.com/@josefinanoemi4">Medium</Link>
+                  {'. '}
+                </p>
               </div>
             </Translator>
           </div>
