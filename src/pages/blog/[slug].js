@@ -82,7 +82,6 @@ export default function PostPage({ source, frontMatter }) {
 
 export const getStaticProps = async ({ params }) => {
   const postFilePath = path.join(POSTS_PATH, params.slug, `${params.slug}.mdx`);
-  console.log('test', postFilePath);
   const source = fs.readFileSync(postFilePath);
 
   const { content, data } = matter(source);

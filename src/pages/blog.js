@@ -1,14 +1,4 @@
-import {
-  Grid,
-  Column,
-  ClickableTile,
-  Stack,
-  Layer,
-  AspectRatio,
-  FormGroup,
-  TextInput,
-  Button,
-} from '@carbon/react';
+import { Grid, Column, ClickableTile, Layer, AspectRatio } from '@carbon/react';
 import { LogoMedium } from '@carbon/react/icons';
 import Layout from '../components/Layout';
 import fs from 'fs';
@@ -46,7 +36,6 @@ const useGetMediumPosts = () => {
         const result = await fetch(
           'https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@josefinanoemi4'
         ).then((res) => res.json());
-
         setPosts(
           result.items.map((item) => ({
             ...item,
@@ -169,6 +158,12 @@ export default function BlogIndex({ posts }) {
       </div>
 
       <Layer style={{ paddingTop: '3rem' }}>
+        <div className="center-content">
+          <Translator>
+            <h2>Self published posts</h2>
+            <h2>Publicaciones independientes</h2>
+          </Translator>
+        </div>
         <Grid>
           {posts.map(
             (post, i) =>
@@ -200,7 +195,16 @@ export default function BlogIndex({ posts }) {
                 </Column>
               )
           )}
-
+        </Grid>
+      </Layer>
+      <Layer style={{ paddingTop: '3rem' }}>
+        <div className="center-content">
+          <Translator>
+            <h2>Medium posts</h2>
+            <h2>Publicaciones en Medium</h2>
+          </Translator>
+        </div>
+        <Grid>
           {useGetMediumPosts()?.map((post, i) => (
             <Column lg={8} md={4} sm={4} key={post.pubDate}>
               <ClickableTile
@@ -226,18 +230,19 @@ export default function BlogIndex({ posts }) {
         <div className="section-content">
           <div className="center-content">
             <Translator>
-              <h4>Subscribe to my posts</h4>
-              <h4>Suscribete a mi blog</h4>
+              <div>
+                <h4>Subscribe to my posts</h4>
+                <p>
+                  If you like reading what I write and want to get notified when
+                  I share something new, follow me on{' '}
+                  <Link href="https://medium.com/@josefinanoemi4">Medium</Link>
+                  {'. '}
+                </p>
+              </div>
+              <div>
+                <h4>Suscribete a mi blog</h4>
+              </div>
             </Translator>
-
-            <FormGroup legendText="" className="contact-form">
-              <Stack gap={7}>
-                <TextInput id="one" labelText="Email" />
-                <Button disabled>
-                  <Translator englishLabel="Submit" spanishLabel="Enviar" />
-                </Button>
-              </Stack>
-            </FormGroup>
           </div>
         </div>
       </section>
