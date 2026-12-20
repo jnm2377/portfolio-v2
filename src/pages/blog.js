@@ -1,14 +1,5 @@
-import {
-  Grid,
-  Column,
-  ClickableTile,
-  Stack,
-  Layer,
-  AspectRatio,
-  FormGroup,
-  TextInput,
-  Button,
-} from '@carbon/react';
+import { Grid, Column, ClickableTile, Layer, AspectRatio } from '@carbon/react';
+import { LogoMedium } from '@carbon/react/icons';
 import Layout from '../components/Layout';
 import fs from 'fs';
 import matter from 'gray-matter';
@@ -20,6 +11,22 @@ import Translator from '../components/Translator';
 
 import React, { useState, useEffect } from 'react';
 
+const decodeHtmlEntities = (str) => {
+  const entities = {
+    '&lt;': '<',
+    '&gt;': '>',
+    '&amp;': '&',
+    '&quot;': '"',
+    '&#39;': "'",
+    '&apos;': "'",
+  };
+
+  return str.replace(
+    /&(?:lt|gt|amp|quot|#39|apos);/g,
+    (match) => entities[match]
+  );
+};
+
 const useGetMediumPosts = () => {
   const [posts, setPosts] = useState([]);
 
@@ -29,7 +36,12 @@ const useGetMediumPosts = () => {
         const result = await fetch(
           'https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@josefinanoemi4'
         ).then((res) => res.json());
-        setPosts(result);
+        setPosts(
+          result.items.map((item) => ({
+            ...item,
+            title: decodeHtmlEntities(item.title),
+          }))
+        );
       } catch (err) {
         console.log(err);
       }
@@ -37,8 +49,8 @@ const useGetMediumPosts = () => {
     fetchData();
   }, []);
 
-  /* 
-  post.items = [{
+  /*
+  posts = [{
     author: '',
     categories: [],
     link: '',
@@ -48,7 +60,7 @@ const useGetMediumPosts = () => {
   }]
   */
 
-  return posts.items;
+  return posts;
 };
 
 export default function BlogIndex({ posts }) {
@@ -57,31 +69,101 @@ export default function BlogIndex({ posts }) {
       <div className="section-content">
         <Translator>
           <div className="center-content">
-            <h1>Welcome.</h1>
+            <h1>👋🏽 Welcome </h1>
             <p>
-              This feature is still under construction. Eventually I'll get
-              around to blogging more and adding more features to this page,
-              once I've finished my other projects. I intend to write about more
-              than just front end development. This blog will be about all
-              things related to my life: work, tech, management, relationships,
-              dogs, adventures, and more.
+              I don't write public blog posts often enough, most of my writing
+              is my own journaling. My life is very busy being the sole
+              homeowner maintaining my household and caring for all the
+              aforementioned animals in my bio. When I'm not working or doing
+              the latter, it's important for me to find time to take care of
+              myself (through my various aforementioned hobbies) for both my
+              mental and physical health, which inevitably leaves very little
+              time for maintaining this website or blogging.
+            </p>
+
+            <p>
+              All of you software engineers out there might recognize this
+              website for what it is, my portfolio. For those of you who aren't
+              familiar with developer portfolios, it's what we share with jobs
+              when we're on the job hunt (not that I'm looking, Logan, in case
+              you're seeing this). Much like an artist's or designer's
+              portfolio, developer portfolios showcase the work we've done
+              through out our careers and who we are. Typically, if you're a
+              front end engineer, you also build your own portfolio. Yes, that's
+              right, ya girl built this website. This code was written and
+              developed by my own 10 fingers and brain, not to be confused with
+              Claude, and I'm not gonna lie, I often neglect my code here.
+            </p>
+
+            <p>
+              Anyway, I have a lot to say about a lot of things, from my
+              personal life, dogs, life, relationships, and from my professional
+              life as a web developer and it is my wish to share more often.
+              Whatever I write, including my{' '}
+              <Link href="https://medium.com/@josefinanoemi4">Medium</Link>{' '}
+              posts, will be shared here. I hope you enjoy reading my words, and
+              if you wish, feel free to share your thoughts on anything I write.{' '}
+              <strong>
+                I would love to hear what you think or if anything spoke to you!
+              </strong>
             </p>
           </div>
           <div className="center-content">
-            <h1>Bienvenido.</h1>
+            <h1>👋🏽 Bienvenido</h1>
             <p>
-              Esta función todavia está bajo construcción. Eventualmente voy a
-              escribir más en mi blog y añadirle más funciones a esta página,
-              una vez que haya terminado mis otros proyectos. Tengo la intención
-              de escribir sobre más que solo el desarrollo front-end. Este blog
-              será sobre todas las cosas relacionadas con mi vida: trabajo,
-              tecnología, relaciones, perros, aventuras y mucho más.
+              No escribo en mi blog tan seguido como me gustaría, ya que la
+              mayoría de lo que escribo se queda en mi diario personal. Mi vida
+              suele ser bastante ocupada, pues soy la única responsable del
+              mantenimiento de mi casa y del cuidado de todos los animales que
+              mencioné en mi biografía. Cuando no estoy trabajando o atendiendo
+              esas responsabilidades, para mí es importante dedicar tiempo a
+              cuidarme y disfrutar de los pasatiempos que mencioné
+              anteriormente, tanto por mi salud mental como por mi salud física.
+              Todo esto inevitablemente me deja muy poco tiempo para actualizar
+              este sitio web o escribir en el blog.
+            </p>
+            <p>
+              Quienes se dedican al desarrollo de software seguramente ya se
+              dieron cuenta de que este sitio web es, en realidad, mi
+              portafolio. Para quienes no están familiarizados con los
+              portafolios de desarrolladores, son lo que compartimos con las
+              empresas cuando estamos buscando trabajo (no es que esté buscando
+              trabajo, Logan, por si estás leyendo esto). Al igual que el
+              portafolio de un artista o diseñador, el de un desarrollador sirve
+              para mostrar quiénes somos y el trabajo que hemos hecho a lo largo
+              de nuestra carrera. Por lo general, quienes nos dedicamos al
+              desarrollo front-end también programamos nuestro propio
+              portafolio. Y sí, así es, yo hice este sitio. Todo este código
+              salió de mis propios diez deditos y de mi cerebro, no del de
+              Claude. Y no les voy a mentir, muchas veces tengo bastante
+              abandonado el código de esta página.
+            </p>
+            <p>
+              En fin, tengo mucho que decir sobre muchas cosas, desde mi vida
+              personal, los perros, la vida en general y las relaciones, hasta
+              mi vida profesional como desarrolladora web, y me gustaría
+              compartir más seguido lo que escribo. Todo lo que escriba,
+              incluyendo mis publicaciones en{' '}
+              <Link href="https://medium.com/@josefinanoemi4">Medium</Link>, lo
+              compartiré por aquí. Espero que disfruten leerme y, si gustan, no
+              duden en compartir conmigo lo que piensan sobre cualquier cosa que
+              escriba.{' '}
+              <strong>
+                ¡Me encantaría saber qué opinan o si algo de lo que escribí
+                resonó con ustedes!
+              </strong>
             </p>
           </div>
         </Translator>
       </div>
 
       <Layer style={{ paddingTop: '3rem' }}>
+        <div className="center-content">
+          <Translator>
+            <h2>Self published posts</h2>
+            <h2>Publicaciones independientes</h2>
+          </Translator>
+        </div>
         <Grid>
           {posts.map(
             (post, i) =>
@@ -113,12 +195,22 @@ export default function BlogIndex({ posts }) {
                 </Column>
               )
           )}
-
+        </Grid>
+      </Layer>
+      <Layer style={{ paddingTop: '3rem' }}>
+        <div className="center-content">
+          <Translator>
+            <h2>Medium posts</h2>
+            <h2>Publicaciones en Medium</h2>
+          </Translator>
+        </div>
+        <Grid>
           {useGetMediumPosts()?.map((post, i) => (
             <Column lg={8} md={4} sm={4} key={post.pubDate}>
               <ClickableTile
                 href={post.link}
                 target="_blank"
+                renderIcon={LogoMedium}
                 className={cx('portfolio-tile', {
                   ['one-tile']: i === 2,
                   ['two-tile']: i === 3,
@@ -138,18 +230,25 @@ export default function BlogIndex({ posts }) {
         <div className="section-content">
           <div className="center-content">
             <Translator>
-              <h4>Subscribe to my posts</h4>
-              <h4>Suscribete a mi blog</h4>
+              <div>
+                <h3>Subscribe to my posts</h3>
+                <p>
+                  If you like reading what I write and want to get notified when
+                  I share something new, follow me on{' '}
+                  <Link href="https://medium.com/@josefinanoemi4">Medium</Link>
+                  {'. '}
+                </p>
+              </div>
+              <div>
+                <h3>Suscribete a mi blog</h3>
+                <p>
+                  Si te gusta leer lo que escribo y quieres recibir una
+                  notificación cada vez que comparta algo nuevo, sígueme en{' '}
+                  <Link href="https://medium.com/@josefinanoemi4">Medium</Link>
+                  {'. '}
+                </p>
+              </div>
             </Translator>
-
-            <FormGroup legendText="" className="contact-form">
-              <Stack gap={7}>
-                <TextInput id="one" labelText="Email" />
-                <Button disabled>
-                  <Translator englishLabel="Submit" spanishLabel="Enviar" />
-                </Button>
-              </Stack>
-            </FormGroup>
           </div>
         </div>
       </section>
