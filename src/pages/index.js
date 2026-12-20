@@ -289,53 +289,39 @@ export default function Home() {
                   <>
                     <h3>Contact</h3>
                     <p>
-                      Are you interested in working together? Shoot me an email
-                      with the deets. I look forward to hearing from you!
+                      Hey friend, if you want to get in touch with me, feel free
+                      to email me at <strong>josefinanoemi4@gmail.com</strong>{' '}
+                      or send me a direct message in one of my socials linked
+                      below.
                     </p>
                   </>
                   <>
                     <h3>Contacto</h3>
                     <p>
-                      ¿Estás interesado en trabajar juntos? Envíame un correo
-                      electrónico con los detalles. ¡Espero escuchar de ti!
+                      ¡Hola! Si quieres ponerte en contacto conmigo, no dudes en
+                      escribirme a <strong>josefinanoemi4@gmail.com</strong> o
+                      mandarme un mensaje directo por cualquiera de mis redes
+                      sociales que encontrarás aquí abajo.
                     </p>
                   </>
                 </Translator>
                 <p className="social-icons">
-                  <Link href="https://github.com/jnm2377">
-                    <LogoGithub size={20} />
-                  </Link>
                   <Link href="https://www.linkedin.com/in/josefinamancilla/">
                     <LogoLinkedin size={20} />
                   </Link>
-                  <Link href="https://twitter.com/brosefina_nm">
-                    <LogoTwitter size={20} />
+                  <Link href="https://www.instagram.com/brosefina_nm/">
+                    <LogoInstagram size={20} />
                   </Link>
-                  <Link href="https://www.instagram.com/mankilla_art/">
+                  <Link href="https://www.instagram.com/ourfosterfamilia/">
                     <LogoInstagram size={20} />
                   </Link>
                   <Link href="https://medium.com/@josefinanoemi4">
                     <LogoMedium size={20} />
                   </Link>
+                  <Link href="https://github.com/jnm2377">
+                    <LogoGithub size={20} />
+                  </Link>
                 </p>
-
-                <FormGroup legendText="" className="contact-form">
-                  <Stack gap={7}>
-                    <TextInput
-                      id="one"
-                      labelText={!spanish ? 'First name' : 'Nombre'}
-                    />
-                    <TextInput
-                      id="two"
-                      labelText={!spanish ? 'Last name' : 'Apellido'}
-                    />
-                    <TextInput id="three" labelText="Email" />
-                    <TextArea
-                      labelText={!spanish ? 'Tell me more' : 'Cuentame más'}
-                    />
-                    <Button disabled>{!spanish ? 'Submit' : 'Enviar'}</Button>
-                  </Stack>
-                </FormGroup>
               </div>
             </div>
           </section>
