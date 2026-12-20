@@ -146,9 +146,24 @@ export default function Home() {
                 <div className="center-content">
                   <h3>Latest work</h3>
                   <p>
-                    For the past few years I've been working in open source on
-                    IBM's Carbon Design System. These are some of the projects
-                    that I've had the opportunity to help develop.
+                    For the past several years I've been working in the
+                    e-commerce space for H-E-B, a Texas-based grocery store.
+                    I've had the opportunity to work on several features for
+                    their website, including the cart and checkout, savings and
+                    coupons, meals and recipes, shopping lists and the global
+                    navigation infrastructure. Aside from front end engineering
+                    responsibilities, I've had the opportunity to help improve
+                    our accessibility, as well as work closely with design and
+                    research. I believe engineers can have as much of an impact
+                    in the design and research process. Truly, some of our best
+                    work has come from that close collaboration across
+                    disciplines, and I love being part of that process.
+                  </p>
+                  <p>
+                    Before joining H-E-B in 2022, I worked for four years in
+                    open source development on IBM's Carbon Design System. Below
+                    are some of the projects that I've had the opportunity to
+                    help develop through out my career.
                   </p>
                 </div>
                 <div className="center-content">
@@ -165,21 +180,21 @@ export default function Home() {
                 <Grid>
                   <Column lg={8} md={4} sm={4}>
                     <ClickableTile
-                      href="https://www.carbondesignsystem.com/"
-                      className="portfolio-tile one-tile"
+                      href="https://www.heb.com"
+                      className="portfolio-tile two-tile"
                     >
                       <AspectRatio ratio="16x9">
-                        <h4>Carbon Design System</h4>
+                        <h4>H-E-B</h4>
                       </AspectRatio>
                     </ClickableTile>
                   </Column>
                   <Column lg={8} md={4} sm={4}>
                     <ClickableTile
-                      href="https://www.austincold.com"
-                      className="portfolio-tile two-tile"
+                      href="https://www.carbondesignsystem.com/"
+                      className="portfolio-tile one-tile"
                     >
                       <AspectRatio ratio="16x9">
-                        <h4>Austin Cold</h4>
+                        <h4>Carbon Design System</h4>
                       </AspectRatio>
                     </ClickableTile>
                   </Column>
