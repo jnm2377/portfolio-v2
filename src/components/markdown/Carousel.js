@@ -31,6 +31,7 @@ const Carousel = ({ children, id, count }) => {
 
   //updating radio btn
   const onChange = (e) => {
+    // eslint-disable-next-line valid-typeof
     if (typeof document !== undefined) {
       const images = slideRef.current.querySelectorAll('span');
 

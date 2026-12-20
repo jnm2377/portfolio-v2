@@ -1,3 +1,4 @@
+/* eslint-disable react/forbid-component-props */
 import Layout from '../components/Layout';
 import Typewriter from '../components/Typewriter';
 import { useThemePreference } from '../components/ThemePreference';

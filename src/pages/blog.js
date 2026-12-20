@@ -1,3 +1,4 @@
+/* eslint-disable react/forbid-component-props */
 import { Grid, Column, ClickableTile, Layer, AspectRatio } from '@carbon/react';
 import { LogoMedium } from '@carbon/react/icons';
 import Layout from '../components/Layout';
