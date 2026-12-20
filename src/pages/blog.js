@@ -9,6 +9,7 @@ import {
   TextInput,
   Button,
 } from '@carbon/react';
+import { LogoMedium } from '@carbon/react/icons';
 import Layout from '../components/Layout';
 import fs from 'fs';
 import matter from 'gray-matter';
@@ -20,6 +21,22 @@ import Translator from '../components/Translator';
 
 import React, { useState, useEffect } from 'react';
 
+const decodeHtmlEntities = (str) => {
+  const entities = {
+    '&lt;': '<',
+    '&gt;': '>',
+    '&amp;': '&',
+    '&quot;': '"',
+    '&#39;': "'",
+    '&apos;': "'",
+  };
+
+  return str.replace(
+    /&(?:lt|gt|amp|quot|#39|apos);/g,
+    (match) => entities[match]
+  );
+};
+
 const useGetMediumPosts = () => {
   const [posts, setPosts] = useState([]);
 
@@ -29,7 +46,13 @@ const useGetMediumPosts = () => {
         const result = await fetch(
           'https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@josefinanoemi4'
         ).then((res) => res.json());
-        setPosts(result);
+
+        setPosts(
+          result.items.map((item) => ({
+            ...item,
+            title: decodeHtmlEntities(item.title),
+          }))
+        );
       } catch (err) {
         console.log(err);
       }
@@ -37,8 +60,8 @@ const useGetMediumPosts = () => {
     fetchData();
   }, []);
 
-  /* 
-  post.items = [{
+  /*
+  posts = [{
     author: '',
     categories: [],
     link: '',
@@ -48,7 +71,7 @@ const useGetMediumPosts = () => {
   }]
   */
 
-  return posts.items;
+  return posts;
 };
 
 export default function BlogIndex({ posts }) {
@@ -183,6 +206,7 @@ export default function BlogIndex({ posts }) {
               <ClickableTile
                 href={post.link}
                 target="_blank"
+                renderIcon={LogoMedium}
                 className={cx('portfolio-tile', {
                   ['one-tile']: i === 2,
                   ['two-tile']: i === 3,
