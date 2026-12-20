@@ -1,3 +1,4 @@
+/* eslint-disable react/forbid-dom-props */
 import Layout from '../../components/Layout';
 import Head from 'next/head';
 import { serialize } from 'next-mdx-remote/serialize';
