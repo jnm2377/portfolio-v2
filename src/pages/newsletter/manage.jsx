@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Stack, Button } from '@carbon/react';
 import Layout from '../../components/Layout';
 
@@ -9,6 +9,8 @@ const API_URL = process.env.NEXT_PUBLIC_NEWSLETTER_API_URL;
 export default function ManageNewsletter() {
   const [intent, setIntent] = useState(null);
   const [loaded, setLoaded] = useState(false);
+  const formRef = useRef(null);
+  const hasSubmitted = useRef(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.hash.slice(1));
@@ -28,6 +30,19 @@ export default function ManageNewsletter() {
     setLoaded(true);
   }, []);
 
+  // Automatically submit the form if the action is 'confirm' and the form hasn't been submitted yet
+  useEffect(() => {
+    if (
+      intent?.action === 'confirm' &&
+      formRef.current &&
+      !hasSubmitted.current &&
+      API_URL
+    ) {
+      hasSubmitted.current = true;
+      formRef.current.submit();
+    }
+  }, [intent]);
+
   if (!loaded) {
     return <p>Loading...</p>;
   }
@@ -40,37 +55,40 @@ export default function ManageNewsletter() {
 
   const isConfirm = action === 'confirm';
 
-  const heading =
-    locale === 'es'
-      ? isConfirm
-        ? 'Confirma tu suscripción 🫶🏽'
-        : 'Cancela tu suscripción 👋🏽'
-      : isConfirm
-      ? 'Confirm your subscription 🫶🏽'
-      : 'Unsubscribe 👋🏽';
+  const translations = {
+    en: {
+      confirm: {
+        heading: 'Confirming your subscription... 🫶🏽',
+      },
+      unsubscribe: {
+        heading: 'Unsubscribe 👋🏽',
+        button: 'Unsubscribe',
+      },
+    },
+    es: {
+      confirm: {
+        heading: 'Confirmando tu suscripción... 🫶🏽',
+      },
+      unsubscribe: {
+        heading: 'Cancela tu suscripción 👋🏽',
+        button: 'Cancelar suscripción',
+      },
+    },
+  };
 
-  const button =
-    locale === 'es'
-      ? isConfirm
-        ? 'Confirmar'
-        : 'Cancelar suscripción'
-      : isConfirm
-      ? 'Confirm subscription'
-      : 'Unsubscribe';
+  const { heading, button } =
+    translations[locale === 'es' ? 'es' : 'en'][action];
 
   return (
     <Layout>
       <Stack gap={7} className="center-content">
         <h1>{heading}</h1>
 
-        <form action={API_URL} method="POST">
+        <form ref={formRef} action={API_URL} method="POST">
           <input type="hidden" name="action" value={action} />
-
           <input type="hidden" name="token" value={token} />
-
           <input type="hidden" name="locale" value={locale} />
-
-          <Button type="submit">{button}</Button>
+          {!isConfirm && <Button type="submit">{button}</Button>}
         </form>
       </Stack>
     </Layout>
