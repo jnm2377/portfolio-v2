@@ -367,6 +367,16 @@ a.cds--header__name:hover {
   padding-top: 1rem;
 }
 
+.cds--btn--primary {
+  background-color: rgba(253, 244, 119, 1);
+  color: black;
+
+  &:hover {
+    background: rgba(253, 244, 119, 0.8);
+    color: black;
+  }
+}
+
 // icons
 .social-icons {
   margin-left: -0.5rem;
