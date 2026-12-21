@@ -93,18 +93,18 @@ export default function BlogIndex({ posts }) {
               through out our careers and who we are. Typically, if you're a
               front end engineer, you also build your own portfolio. Yes, that's
               right, ya girl built this website. This code was written and
-              developed by my own 10 fingers and brain, not to be confused with
-              Claude, and I'm not gonna lie, I often neglect my code here.
+              developed by my own 10 fingers, and I'm not even gonna lie, I
+              often neglect my code here.
             </p>
 
             <p>
-              Anyway, I have a lot to say about a lot of things, from my
-              personal life, dogs, life, relationships, and from my professional
-              life as a web developer and it is my wish to share more often.
+              Anyway, I have a lot to say about a lot of things, ranging from my
+              personal life — dogs, life, relationships — to my professional
+              life as a web developer, and it is my wish to share it with y'all.
               Whatever I write, including my{' '}
               <Link href="https://medium.com/@josefinanoemi4">Medium</Link>{' '}
-              posts, will be shared here. I hope you enjoy reading my words, and
-              if you wish, feel free to share your thoughts on anything I write.{' '}
+              posts, will be listed here. I hope you enjoy reading my words, and
+              always feel free to share your thoughts on anything I write.{' '}
               <strong>
                 I would love to hear what you think or if anything spoke to you!
               </strong>
@@ -136,20 +136,20 @@ export default function BlogIndex({ posts }) {
               de nuestra carrera. Por lo general, quienes nos dedicamos al
               desarrollo front-end también programamos nuestro propio
               portafolio. Y sí, así es, yo hice este sitio. Todo este código
-              salió de mis propios diez deditos y de mi cerebro, no del de
-              Claude. Y no les voy a mentir, muchas veces tengo bastante
-              abandonado el código de esta página.
+              salió de mis propios diez deditos y de mi cerebro, y no les voy a
+              mentir, muchas veces tengo bastante abandonado el código de esta
+              página.
             </p>
             <p>
               En fin, tengo mucho que decir sobre muchas cosas, desde mi vida
-              personal, los perros, la vida en general y las relaciones, hasta
+              personal — los perros, la vida en general y las relaciones — hasta
               mi vida profesional como desarrolladora web, y me gustaría
-              compartir más seguido lo que escribo. Todo lo que escriba,
-              incluyendo mis publicaciones en{' '}
+              compartir con ustedes. Todo lo que escriba, incluyendo mis
+              publicaciones en{' '}
               <Link href="https://medium.com/@josefinanoemi4">Medium</Link>, lo
-              compartiré por aquí. Espero que disfruten leerme y, si gustan, no
-              duden en compartir conmigo lo que piensan sobre cualquier cosa que
-              escriba.{' '}
+              compartiré por aquí. Espero que disfruten leer mis palabras, y
+              nunca duden en compartir conmigo lo que piensan sobre cualquier
+              cosa que escriba.{' '}
               <strong>
                 ¡Me encantaría saber qué opinan o si algo de lo que escribí
                 resonó con ustedes!
@@ -229,7 +229,7 @@ export default function BlogIndex({ posts }) {
       </Layer>
 
       <section className="homepage-section">
-        <div className="section-content">
+        <div className="section-content" id="subscription">
           <div className="center-content">
             <Translator>
               <div>
