@@ -14,10 +14,7 @@ const PostBackClick = ({ href = '/blog' }) => {
       }}
     >
       <ArrowLeft />{' '}
-      <Translator
-        englishLabel="just kidding"
-        spanishLabel="estaba jugando, regresame"
-      />
+      <Translator englishLabel="all blogs" spanishLabel="todos los blogs" />
     </a>
   );
 };
