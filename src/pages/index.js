@@ -22,7 +22,6 @@ import Translator from '../components/Translator';
 
 export default function Home() {
   const { theme } = useThemePreference();
-  const { spanish } = useLanguagePreference();
 
   const landingClassNames = cx('landing-page', {
     ['dark-landing']: theme === 'g100',
