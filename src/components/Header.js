@@ -103,18 +103,18 @@ export function Header({ home }) {
               <Translator englishLabel="Work" spanishLabel="Trabajo" />
             </HeaderMenuItem>
             <HeaderMenuItem
-              isCurrentPage={router.pathname === '/blog'}
-              href="/blog"
-              element={Link}
-            >
-              Blog
-            </HeaderMenuItem>
-            <HeaderMenuItem
               isCurrentPage={router.pathname === '/#contact'}
               href="/#contact"
               element={Link}
             >
               <Translator englishLabel="Contact" spanishLabel="Contacto" />
+            </HeaderMenuItem>
+            <HeaderMenuItem
+              isCurrentPage={router.pathname === '/blog'}
+              href="/blog"
+              element={Link}
+            >
+              Blog
             </HeaderMenuItem>
           </HeaderNavigation>
           <div className="header-toggle-wrapper">
