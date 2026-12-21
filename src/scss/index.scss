@@ -1,6 +1,12 @@
 //import the rest of carbon styles
 @use '@carbon/react';
 
+html {
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
 body,
 .cds--content {
   background: react.$layer-01;
