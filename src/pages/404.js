@@ -4,7 +4,7 @@ import Translator from '../components/Translator';
 export default function Custom404() {
   return (
     <Layout>
-      <section id="contact" className="homepage-section">
+      <section className="homepage-section">
         <div className="section-content">
           <div className="center-content">
             <Translator>
