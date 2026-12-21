@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Turnstile from './Turnstile';
-import { Stack, FormGroup, TextInput, Button } from '@carbon/react';
+import { Stack, Form, TextInput, Button } from '@carbon/react';
 import Link from 'next/link';
 
 const API_URL = process.env.NEXT_PUBLIC_NEWSLETTER_API_URL;
@@ -55,8 +55,7 @@ export default function NewsletterForm({ mode = 'subscribe', locale = 'en' }) {
   };
 
   return (
-    <FormGroup
-      legendText=""
+    <Form
       className="contact-form"
       action={API_URL}
       method="POST"
@@ -101,6 +100,6 @@ export default function NewsletterForm({ mode = 'subscribe', locale = 'en' }) {
             : copy.unsubscribe}{' '}
         </Button>
       </Stack>
-    </FormGroup>
+    </Form>
   );
 }
