@@ -62,6 +62,7 @@ export default function ManageNewsletter() {
       },
       unsubscribe: {
         heading: 'Unsubscribe 👋🏽',
+        subtitle: 'No hard feelings. Thank you for having been here. ♡',
         button: 'Unsubscribe',
       },
     },
@@ -71,19 +72,20 @@ export default function ManageNewsletter() {
       },
       unsubscribe: {
         heading: 'Cancela tu suscripción 👋🏽',
+        subtitle: 'No hay resentimientos. Gracias por haber estado aquí. ♡',
         button: 'Cancelar suscripción',
       },
     },
   };
 
-  const { heading, button } =
+  const { heading, button, subtitle } =
     translations[locale === 'es' ? 'es' : 'en'][action];
 
   return (
     <Layout>
       <Stack gap={7} className="center-content">
         <h1>{heading}</h1>
-
+        {!isConfirm && <p>{subtitle}</p>}
         <form ref={formRef} action={API_URL} method="POST">
           <input type="hidden" name="action" value={action} />
           <input type="hidden" name="token" value={token} />
