@@ -9,6 +9,7 @@ import path from 'path';
 import cx from 'classnames';
 import { postFilePaths, POSTS_PATH } from '../utils/mdxUtils';
 import Translator from '../components/Translator';
+import NewsletterForm from '../components/Newsletter';
 
 import React, { useState, useEffect } from 'react';
 
@@ -233,20 +234,47 @@ export default function BlogIndex({ posts }) {
             <Translator>
               <div>
                 <h3>Subscribe to my posts</h3>
+                <NewsletterForm mode="subscribe" locale="en" />
                 <p>
-                  If you like reading what I write and want to get notified when
-                  I share something new, follow me on{' '}
-                  <Link href="https://medium.com/@josefinanoemi4">Medium</Link>
-                  {'. '}
+                  <strong>Your privacy matters to me.</strong> Your email
+                  address is collected solely to manage your subscription and
+                  deliver my newsletter.
+                </p>
+                <p>
+                  I don't track email opens, individual engagement, or which
+                  articles you read. Subscription management is automated so
+                  that I don't need to view individual subscriber identities.
+                  Your information is never publicly displayed, sold, or shared
+                  for advertising purposes. I use Google to manage and deliver
+                  subscriptions, and Cloudflare to protect my forms from
+                  automated abuse.
+                </p>
+                <p>
+                  You are free to unsubscribe at any time, without explanation.
+                  &lt;3
                 </p>
               </div>
               <div>
                 <h3>Suscribete a mi blog</h3>
+                <NewsletterForm mode="subscribe" locale="es" />
                 <p>
-                  Si te gusta leer lo que escribo y quieres recibir una
-                  notificación cada vez que comparta algo nuevo, sígueme en{' '}
-                  <Link href="https://medium.com/@josefinanoemi4">Medium</Link>
-                  {'. '}
+                  <strong>Tu privacidad me importa.</strong> Tu correo
+                  electrónico se solicita únicamente para administrar tu
+                  suscripción y enviarte mi boletín.
+                </p>
+                <p>
+                  No registro si abres mis correos, cómo interactúas con ellos
+                  ni cuales artículos lees. La administración de las
+                  suscripciones está automatizada, así que ni siquiera necesito
+                  saber quién está suscrito. Tu información nunca se hace
+                  pública, ni se vende, ni se comparte con fines publicitarios.
+                  Utilizo Google para procesar las suscripciones y enviar mi
+                  boletín, y Cloudflare para proteger mis formularios contra el
+                  abuso de bots.
+                </p>
+                <p>
+                  Puedes cancelar tu suscripción cuando quieras, sin tener que
+                  dar explicaciones. &lt;3
                 </p>
               </div>
             </Translator>
