@@ -339,6 +339,14 @@ a.cds--header__name:hover {
   }
 }
 
+// date line in the blog tile
+.blog-post-date {
+  position: absolute;
+  bottom: 0;
+  font-style: italic;
+  transition: bottom 200ms ease;
+}
+
 // -----------------
 // contact section
 // -----------------

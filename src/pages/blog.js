@@ -1,5 +1,12 @@
 /* eslint-disable react/forbid-component-props */
-import { Grid, Column, ClickableTile, Layer, AspectRatio } from '@carbon/react';
+import {
+  Grid,
+  Column,
+  ClickableTile,
+  Layer,
+  AspectRatio,
+  Stack,
+} from '@carbon/react';
 import { LogoMedium } from '@carbon/react/icons';
 import Layout from '../components/Layout';
 import fs from 'fs';
@@ -191,6 +198,12 @@ export default function BlogIndex({ posts }) {
                             {post.data.spanishTitle}
                           </Translator>
                         </h4>
+                        <p className="blog-post-date">
+                          <Translator>
+                            {post.data.date}
+                            {post.data.spanishDate}
+                          </Translator>
+                        </p>
                       </AspectRatio>
                     </ClickableTile>
                   </Link>
