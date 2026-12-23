@@ -1,0 +1,34 @@
+@use '@carbon/react/scss/theme' as *;
+
+#contact {
+  padding-bottom: 8rem;
+  background: var(--portfolio-contact);
+}
+
+.homepage-section:last-child {
+  //subscribe section matches contact
+  background: var(--portfolio-contact);
+}
+
+.contact-form {
+  max-width: 400px;
+  padding-top: 1rem;
+}
+
+.social-icons {
+  margin-left: -0.5rem;
+}
+
+.social-icons a {
+  padding: 0.5rem;
+  border-radius: 50%;
+}
+
+.social-icons a svg {
+  fill: $icon-primary;
+}
+
+.social-icons a:hover svg {
+  fill: var(--portfolio-accent);
+  transition: fill 200ms ease;
+}

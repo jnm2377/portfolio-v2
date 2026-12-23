@@ -1,4 +1,9 @@
-import React, { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect } from 'react';
+import useStoredPreference from '../hooks/useStoredPreference';
+
+function getDefaultLanguage() {
+  return /^es(-|$)/i.test(navigator.language) ? 'es' : 'en';
+}
 
 const LanguagePreferenceContext = createContext();
 
@@ -7,10 +12,20 @@ function useLanguagePreference() {
 }
 
 function LanguagePreference({ children }) {
-  const [spanish, setSpanish] = useState(false);
+  const [language, setLanguage] = useStoredPreference(
+    'portfolio.language',
+    'en',
+    'es',
+    getDefaultLanguage
+  );
+
+  useEffect(() => {
+    document.documentElement.lang = language === 'es' ? 'es-MX' : 'en';
+  }, [language]);
+
   const value = {
-    spanish,
-    setSpanish,
+    spanish: language === 'es',
+    setSpanish: (enabled) => setLanguage(enabled ? 'es' : 'en'),
   };
 
   return (

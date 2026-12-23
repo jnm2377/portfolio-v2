@@ -1,12 +1,5 @@
 /* eslint-disable react/forbid-component-props */
-import {
-  Grid,
-  Column,
-  ClickableTile,
-  Layer,
-  AspectRatio,
-  Stack,
-} from '@carbon/react';
+import { Grid, Column, ClickableTile, Layer, AspectRatio } from '@carbon/react';
 import { LogoMedium } from '@carbon/react/icons';
 import Layout from '../components/Layout';
 import fs from 'fs';
@@ -17,7 +10,10 @@ import { postFiles } from '../utils/mdxUtils';
 import Translator from '../components/Translator';
 import NewsletterForm from '../components/Newsletter';
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+
+const postTiles = ['one-tile', 'two-tile', 'three-tile', 'four-tile'];
+const mediumTiles = ['four-tile', 'three-tile', 'one-tile', 'two-tile'];
 
 const decodeHtmlEntities = (str) => {
   const entities = {
@@ -72,6 +68,15 @@ const useGetMediumPosts = () => {
 };
 
 export default function BlogIndex({ posts }) {
+  const mediumPosts = useGetMediumPosts();
+
+  useEffect(() => {
+    // The Medium grid can push the form below the initial hash position.
+    if (mediumPosts.length && window.location.hash === '#subscription') {
+      document.getElementById('subscription')?.scrollIntoView();
+    }
+  }, [mediumPosts.length]);
+
   return (
     <Layout>
       <div className="section-content">
@@ -173,48 +178,46 @@ export default function BlogIndex({ posts }) {
           </Translator>
         </div>
         <Grid>
-          {posts.map(
-            (post, i) =>
-              post.data.hidden !== true && (
-                <Column lg={8} md={4} sm={4} key={post.slug}>
-                  <Link
-                    as={`/blog/${post.slug}`}
-                    href={`/blog/[slug]`}
-                    className="blog-post-link"
-                    passHref
+          {posts
+            .filter((post) => post.data.hidden !== true)
+            .map((post, i) => (
+              <Column lg={8} md={4} sm={4} key={post.slug}>
+                <Link
+                  as={`/blog/${post.slug}`}
+                  href={`/blog/[slug]`}
+                  className="blog-post-link"
+                  passHref
+                >
+                  <ClickableTile
+                    className={cx(
+                      'portfolio-tile',
+                      postTiles[i % postTiles.length]
+                    )}
                   >
-                    <ClickableTile
-                      className={cx('portfolio-tile', {
-                        ['one-tile']: i === 0,
-                        ['two-tile']: i === 1,
-                        ['three-tile']: i === 2,
-                      })}
-                    >
-                      <AspectRatio ratio="16x9">
-                        <h4>
-                          <Translator>
-                            {post.data.title}
-                            {post.data.spanishTitle}
-                          </Translator>
-                        </h4>
-                        <p className="blog-post-description">
-                          <Translator>
-                            {post.data.description}
-                            {post.data.spanishDescription}
-                          </Translator>
-                        </p>
-                        <p className="blog-post-date">
-                          <Translator>
-                            {post.data.date}
-                            {post.data.spanishDate}
-                          </Translator>
-                        </p>
-                      </AspectRatio>
-                    </ClickableTile>
-                  </Link>
-                </Column>
-              )
-          )}
+                    <AspectRatio ratio="16x9">
+                      <h4>
+                        <Translator>
+                          {post.data.title}
+                          {post.data.spanishTitle}
+                        </Translator>
+                      </h4>
+                      <p className="blog-post-description">
+                        <Translator>
+                          {post.data.description}
+                          {post.data.spanishDescription}
+                        </Translator>
+                      </p>
+                      <p className="blog-post-date">
+                        <Translator>
+                          {post.data.date}
+                          {post.data.spanishDate}
+                        </Translator>
+                      </p>
+                    </AspectRatio>
+                  </ClickableTile>
+                </Link>
+              </Column>
+            ))}
         </Grid>
       </Layer>
       <Layer style={{ paddingTop: '3rem' }}>
@@ -225,17 +228,16 @@ export default function BlogIndex({ posts }) {
           </Translator>
         </div>
         <Grid>
-          {useGetMediumPosts()?.map((post, i) => (
+          {mediumPosts.map((post, i) => (
             <Column lg={8} md={4} sm={4} key={post.pubDate}>
               <ClickableTile
                 href={post.link}
                 target="_blank"
                 renderIcon={LogoMedium}
-                className={cx('portfolio-tile', {
-                  ['one-tile']: i === 2,
-                  ['two-tile']: i === 3,
-                  ['three-tile']: i === 1 || i === 4,
-                })}
+                className={cx(
+                  'portfolio-tile',
+                  mediumTiles[i % mediumTiles.length]
+                )}
               >
                 <AspectRatio ratio="16x9">
                   <h4>{post.title}</h4>

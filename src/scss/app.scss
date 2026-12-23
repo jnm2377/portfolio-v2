@@ -1,4 +1,11 @@
-//global styles
-@use './landing-page.scss';
-@use './type.scss';
-@use './carousel.scss';
+@use './layout';
+@use './type';
+@use './navigation';
+
+@use './pages/landing-page';
+@use './pages/blog-detail-page';
+
+@use './components/forms';
+@use './components/contact';
+@use './components/carousel';
+@use './components/portfolio-tiles';

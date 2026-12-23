@@ -1,5 +1,12 @@
 import { GlobalTheme } from '@carbon/react';
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect } from 'react';
+import useStoredPreference from '../hooks/useStoredPreference';
+
+function getDefaultTheme() {
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches
+    ? 'g100'
+    : 'g10';
+}
 
 const ThemePreferenceContext = createContext();
 
@@ -8,7 +15,12 @@ function useThemePreference() {
 }
 
 function ThemePreference({ children }) {
-  const [theme, setTheme] = useState('g10');
+  const [theme, setTheme] = useStoredPreference(
+    'portfolio.theme',
+    'g10',
+    'g100',
+    getDefaultTheme
+  );
   const value = {
     theme,
     setTheme,

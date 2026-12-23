@@ -1,0 +1,143 @@
+@use '@carbon/react/scss/theme' as *;
+
+// Header
+.cds--header {
+  position: sticky;
+  background: var(--portfolio-gradient);
+}
+
+a.cds--header__menu-item {
+  background-color: transparent;
+  color: $text-primary;
+  white-space: nowrap;
+}
+
+a.cds--header__name {
+  padding-right: 1rem;
+}
+
+a.cds--header__menu-item:focus,
+a.cds--header__name:focus,
+a.cds--header__menu-item.cds--header__menu-item--current:focus {
+  border: 2px solid $text-primary;
+}
+
+a.cds--header__menu-item:hover {
+  background-color: transparent;
+  text-decoration: line-through;
+}
+
+.cds--header__nav::before {
+  display: none;
+}
+
+a.cds--header__name:hover {
+  text-decoration: line-through;
+}
+
+.cds--header__menu-item--current::after {
+  border-bottom: 2px solid var(--portfolio-accent);
+}
+
+.header-toggle-wrapper {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  padding-right: 1rem;
+}
+
+.header-toggle-wrapper .cds--toggle:nth-child(2) {
+  // Prevent a 2px shift when the language changes to EN.
+  width: 74px;
+}
+
+.cds--header__action--active {
+  background: $background;
+}
+
+.is-sticky,
+.no-scroll {
+  background: $layer-01;
+}
+
+.header-toggle-wrapper .cds--toggle__text {
+  line-height: 14px;
+}
+
+.header-toggle-wrapper .cds--toggle {
+  position: relative;
+  height: 3rem;
+  padding-left: 1rem;
+
+  // Keep Carbon's visually hidden focus target inside the sticky header.
+  .cds--toggle__button {
+    top: 50%;
+    margin: 0;
+  }
+}
+
+// Side navigation
+.cds--side-nav__navigation {
+  top: 0;
+  background: var(--portfolio-nav);
+}
+
+@media (max-width: 65.98rem) {
+  .cds--side-nav__overlay-active {
+    top: 0;
+  }
+}
+
+.cds--side-nav a.cds--header__menu-item {
+  color: var(--portfolio-nav-text);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.cds--side-nav a.cds--header__menu-item:focus,
+.cds--side-nav a.cds--header__menu-item.cds--header__menu-item--current:focus {
+  border: none;
+  outline-color: var(--portfolio-nav-text);
+}
+
+.cds--header__menu-trigger:focus {
+  border: 2px solid var(--portfolio-nav-text);
+}
+
+.close-menu-button {
+  width: 100%;
+  background: $background-hover;
+  justify-content: flex-start;
+  padding-left: 1rem;
+  color: var(--portfolio-nav-text);
+
+  &:hover,
+  &:focus {
+    background: var(--portfolio-highlight);
+    color: var(--portfolio-on-yellow);
+  }
+
+  &:focus {
+    border: none;
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+    box-shadow: none;
+  }
+}
+
+.sidenav-default .cds--side-nav__overlay-active {
+  width: 0;
+}
+
+.sidenav-default .cds--side-nav__navigation {
+  transform: translateX(-256px);
+  transition: 100ms ease all;
+}
+
+.slide-in .cds--side-nav__overlay-active {
+  width: 100vw;
+}
+
+.slide-in .cds--side-nav__navigation {
+  transform: translateX(0);
+}

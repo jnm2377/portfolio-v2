@@ -1,33 +1,34 @@
 import React, { useState, useRef } from 'react';
 import { RadioButtonGroup, RadioButton } from '@carbon/react';
 import Image from 'next/image';
-import { useThemePreference } from '../ThemePreference';
 import Translator from '../Translator';
+
+const CarouselImage = ({ src, alt }) => {
+  const [loading, setLoading] = useState(true);
+  const finishLoading = () => setLoading(false);
+
+  return (
+    <Image
+      draggable="false"
+      src={src}
+      alt={alt}
+      height={714}
+      width={552}
+      className={loading ? 'carousel-image-loading' : undefined}
+      onLoadingComplete={finishLoading}
+      onError={finishLoading}
+    />
+  );
+};
 
 const Carousel = ({ children, id, count }) => {
   const stringArr = count.split(' ');
   const numArr = stringArr.map((i) => Number(i));
   const [checkedRadio, setCheckedRadio] = useState(1);
   const slideRef = useRef();
-  const { theme } = useThemePreference();
 
   let initialX = null;
   let initialY = null;
-
-  // Pixel GIF code adapted from https://stackoverflow.com/a/33919020/266535
-  const keyStr =
-    'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
-
-  const triplet = (e1, e2, e3) =>
-    keyStr.charAt(e1 >> 2) +
-    keyStr.charAt(((e1 & 3) << 4) | (e2 >> 4)) +
-    keyStr.charAt(((e2 & 15) << 2) | (e3 >> 6)) +
-    keyStr.charAt(e3 & 63);
-
-  const rgbDataURL = (r, g, b) =>
-    `data:image/gif;base64,R0lGODlhAQABAPAA${
-      triplet(0, r, g) + triplet(b, 255, 255)
-    }/yH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==`;
 
   //updating radio btn
   const onChange = (e) => {
@@ -166,21 +167,10 @@ const Carousel = ({ children, id, count }) => {
           onMouseMove={mouseMove}
         >
           {children.map((item, i) => {
+            const { src, alt } = item.props.children.props;
             return (
               <span key={`img-${i}`}>
-                <Image
-                  draggable="false"
-                  src={item.props.children.props.src}
-                  alt={item.props.children.props.alt}
-                  height={714}
-                  width={552}
-                  placeholder="blur"
-                  blurDataURL={
-                    theme === 'g10'
-                      ? rgbDataURL(222, 173, 250)
-                      : rgbDataURL(3, 23, 66)
-                  }
-                />
+                <CarouselImage key={src} src={src} alt={alt} />
               </span>
             );
           })}

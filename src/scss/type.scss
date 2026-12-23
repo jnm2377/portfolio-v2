@@ -17,38 +17,12 @@ h3 {
 h4 {
   @include type-style('productive-heading-03');
 }
-// title in portfolio tile
-.portfolio-tile h4 {
-  @include type-style('productive-heading-06');
-
-  @media screen and (max-width: 1100px) {
-    @include type-style('productive-heading-04');
-    font-weight: 300;
-  }
-
-  @media screen and (max-width: 800px) {
-    @include type-style('productive-heading-03');
-    font-weight: 300;
-  }
-}
-
 h5 {
   @include type-style('productive-heading-02');
 }
 
 h6 {
   @include type-style('productive-heading-01');
-}
-
-// list items in mdx paragraphs
-main li {
-  @include type-style('body-long-02');
-  margin-left: 2rem;
-  list-style-type: disc;
-
-  &::before {
-    display: none;
-  }
 }
 
 p {

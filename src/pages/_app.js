@@ -1,4 +1,4 @@
-import '../scss/index.scss';
+import '../scss/theme.scss';
 import '../scss/app.scss';
 import { ThemePreference } from '../components/ThemePreference';
 import { LanguagePreference } from '../components/LanguagePreference';
