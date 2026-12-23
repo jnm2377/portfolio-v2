@@ -65,8 +65,15 @@ a.cds--header__name:hover {
 }
 
 .header-toggle-wrapper .cds--toggle {
+  position: relative;
   height: 3rem;
   padding-left: 1rem;
+
+  // Keep Carbon's visually hidden focus target inside the sticky header.
+  .cds--toggle__button {
+    top: 50%;
+    margin: 0;
+  }
 }
 
 // Side navigation
