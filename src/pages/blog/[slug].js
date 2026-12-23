@@ -60,20 +60,18 @@ export default function PostPage({ source, frontMatter }) {
       <div className="section-content">
         <div className="center-content" style={{ paddingBottom: '10rem' }}>
           <PostBackClick />
-          <Translator>
-            <>
-              <h1 style={{ fontSize: '4rem', fontWeight: '800' }}>
-                {frontMatter.title}
-              </h1>
-              <p>{frontMatter.date}</p>
-            </>
-            <>
-              <h1 style={{ fontSize: '4rem', fontWeight: '800' }}>
-                {frontMatter.spanishTitle}
-              </h1>
-              <p>{frontMatter.spanishDate}</p>
-            </>
-          </Translator>
+          <h1 className="blog-detail-page-title">
+            <Translator>
+              {frontMatter.title}
+              {frontMatter.spanishTitle}
+            </Translator>
+          </h1>
+          <p>
+            <Translator>
+              {frontMatter.date}
+              {frontMatter.spanishDate}
+            </Translator>
+          </p>
           <MDXRemote {...source} components={components} />
         </div>
       </div>
