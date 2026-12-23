@@ -94,7 +94,7 @@ export default function Home() {
                   <p>
                     My other passions in life include: my dogs (Gunny, Papas and
                     Toto), my cats (Gatito, Mama and Old Lady), rock climbing,
-                    road cycling, weighlifting, hiking, camping, DIY projects,
+                    road cycling, weightlifting, hiking, camping, DIY projects,
                     home renovations, reading, writing, traveling and binging
                     Netflix shows on a Friday night (or really any night).
                   </p>

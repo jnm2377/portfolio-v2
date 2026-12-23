@@ -252,7 +252,7 @@ export default function BlogIndex({ posts }) {
             <Translator>
               <div>
                 <h3>Subscribe to my posts</h3>
-                <NewsletterForm mode="subscribe" locale="en" />
+                <NewsletterForm locale="en" />
                 <p>
                   <strong>Your privacy matters to me.</strong> Your email
                   address is collected solely to manage your subscription and
@@ -274,7 +274,7 @@ export default function BlogIndex({ posts }) {
               </div>
               <div>
                 <h3>Suscribete a mi blog</h3>
-                <NewsletterForm mode="subscribe" locale="es" />
+                <NewsletterForm locale="es" />
                 <p>
                   <strong>Tu privacidad me importa.</strong> Tu correo
                   electrónico se solicita únicamente para administrar tu

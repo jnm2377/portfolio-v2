@@ -3,50 +3,39 @@
 import { useState } from 'react';
 import Turnstile from './Turnstile';
 import { Stack, Form, TextInput, Button } from '@carbon/react';
-import Link from 'next/link';
 
 const API_URL = process.env.NEXT_PUBLIC_NEWSLETTER_API_URL;
-
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const translations = {
   en: {
     email: 'Email address',
     subscribe: 'Subscribe',
-    unsubscribe: 'Request unsubscribe link',
     submitting: 'Submitting...',
-    subscribeDescription:
+    description:
       'If you like reading what I write and want to get notified when I share something new, add your email to my newsletter list. You can also follow me on ',
-    unsubscribeDescription:
-      'Enter your email to request a private unsubscribe link.',
   },
   es: {
     email: 'Correo electrónico',
     subscribe: 'Suscribirme',
-    unsubscribe: 'Solicitar enlace de cancelación',
     submitting: 'Enviando...',
-    subscribeDescription:
+    description:
       'Si te gusta leer lo que escribo y quieres recibir una notificación cada vez que comparta algo nuevo, suscríbete a mi boletín con tu correo electrónico. También me puedes seguir en ',
-    unsubscribeDescription:
-      'Ingresa tu correo para solicitar un enlace de cancelación.',
   },
 };
 
-export default function NewsletterForm({ mode = 'subscribe', locale = 'en' }) {
-  const emailId = `newsletter-${mode}-${locale}`;
+export default function NewsletterForm({ locale = 'en' }) {
+  const language = locale === 'es' ? 'es' : 'en';
+  const copy = translations[language];
+
+  const emailId = `newsletter-subscribe-${language}`;
+
   const [email, setEmail] = useState('');
   const [challenge, setChallenge] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const language = locale === 'es' ? 'es' : 'en';
-  const copy = translations[language];
-
-  const isSubscribe = mode === 'subscribe';
-
-  const action = isSubscribe ? 'subscribe' : 'unsubscribe-request';
-
   const handleSubmit = (event) => {
-    if (!challenge || submitting) {
+    if (!API_URL || !challenge || submitting || !email.trim()) {
       event.preventDefault();
       return;
     }
@@ -62,15 +51,12 @@ export default function NewsletterForm({ mode = 'subscribe', locale = 'en' }) {
       onSubmit={handleSubmit}>
       <Stack gap={7}>
         <p>
-          {isSubscribe
-            ? copy.subscribeDescription
-            : copy.unsubscribeDescription}
-          {isSubscribe && (
-            <Link href="https://medium.com/@josefinanoemi4">Medium.</Link>
-          )}
+          {copy.description}
+          <a href="https://medium.com/@josefinanoemi4">Medium.</a>
         </p>
+
         <TextInput
-          labelText="Email"
+          labelText={copy.email}
           id={emailId}
           name="email"
           type="email"
@@ -81,10 +67,8 @@ export default function NewsletterForm({ mode = 'subscribe', locale = 'en' }) {
           required
         />
 
-        <input type="hidden" name="action" value={action} />
-
+        <input type="hidden" name="action" value="subscribe" />
         <input type="hidden" name="locale" value={language} />
-
         <input type="hidden" name="challenge" value={challenge} />
 
         <Turnstile
@@ -92,12 +76,13 @@ export default function NewsletterForm({ mode = 'subscribe', locale = 'en' }) {
           locale={language}
           onTokenChange={setChallenge}
         />
-        <Button type="submit" disabled={!challenge || submitting || !email}>
-          {submitting
-            ? copy.submitting
-            : isSubscribe
-            ? copy.subscribe
-            : copy.unsubscribe}{' '}
+
+        <Button
+          type="submit"
+          disabled={
+            !API_URL || !SITE_KEY || !challenge || submitting || !email.trim()
+          }>
+          {submitting ? copy.submitting : copy.subscribe}
         </Button>
       </Stack>
     </Form>
