@@ -313,5 +313,9 @@ export function getStaticProps() {
     };
   });
 
+  posts.sort((a, b) =>
+    (b.data.publishedOn || '').localeCompare(a.data.publishedOn || '')
+  );
+
   return { props: { posts } };
 }
