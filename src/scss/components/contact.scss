@@ -5,6 +5,11 @@
   background: var(--portfolio-contact);
 }
 
+.homepage-section:last-child {
+  //subscribe section matches contact
+  background: var(--portfolio-contact);
+}
+
 .contact-form {
   max-width: 400px;
   padding-top: 1rem;
