@@ -453,7 +453,8 @@ a.cds--header__name:hover {
   font-size: 14px;
   background: rgba(192, 244, 255, 0.7);
   text-decoration: none;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
+  display: inline-block;
   & svg {
     position: relative;
     top: 3px;
