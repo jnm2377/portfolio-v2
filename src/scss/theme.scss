@@ -3,8 +3,8 @@
 $yellow: #fdf477;
 $lilac: #deadfa;
 $sky: #c0f4ff;
-$navy: #031742;
-$teal: #02403a;
+$darkpurple: #362442;
+$teal: #1e3c46;
 
 // Carbon emits component defaults inside theme(), so set button tokens afterward.
 @mixin portfolio-theme($theme, $accent, $field) {
@@ -38,16 +38,16 @@ $teal: #02403a;
   --portfolio-tile-two-hover: #{rgba($yellow, 0.85)};
   --portfolio-tile-three: #{rgba($lilac, 0.7)};
   --portfolio-tile-three-hover: #{rgba($lilac, 0.85)};
-  --portfolio-tile-four: #{react.$layer-01};
-  --portfolio-tile-four-hover: #f9f7f7;
+  --portfolio-tile-four: #fde6ff;
+  --portfolio-tile-four-hover: #fef0ff;
 }
 
 [data-carbon-theme='g100'],
 .cds--g100 {
   @include portfolio-theme(react.$g100, #2c827a, rgba(white, 0.1));
 
-  --portfolio-image-placeholder: #{$navy};
-  --portfolio-gradient: linear-gradient(90deg, #{$navy}, #{$teal});
+  --portfolio-image-placeholder: #{$darkpurple};
+  --portfolio-gradient: linear-gradient(90deg, #{$darkpurple}, #{$teal});
   --portfolio-nav: #{react.$background};
   --portfolio-nav-text: white;
   --portfolio-contact: #{react.$layer-01};
@@ -59,8 +59,8 @@ $teal: #02403a;
   --portfolio-tile-two-hover: #{rgba($yellow, 0.9)};
   --portfolio-tile-three: #{$teal};
   --portfolio-tile-three-hover: #{rgba($teal, 0.7)};
-  --portfolio-tile-four: #{$navy};
-  --portfolio-tile-four-hover: #{rgba($navy, 0.6)};
+  --portfolio-tile-four: #{$darkpurple};
+  --portfolio-tile-four-hover: #{rgba($darkpurple, 0.6)};
 }
 
 // Keep other Carbon controls' text-on-color unchanged.
