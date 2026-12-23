@@ -1,9 +1,7 @@
 /* eslint-disable react/forbid-component-props */
 import Layout from '../components/Layout';
 import Typewriter from '../components/Typewriter';
-import { useThemePreference } from '../components/ThemePreference';
 import { useLanguagePreference } from '../components/LanguagePreference';
-import cx from 'classnames';
 import {
   Layer,
   ClickableTile,
@@ -21,15 +19,9 @@ import {
 import Translator from '../components/Translator';
 
 export default function Home() {
-  const { theme } = useThemePreference();
-
-  const landingClassNames = cx('landing-page', {
-    ['dark-landing']: theme === 'g100',
-  });
-
   return (
     <>
-      <div className={landingClassNames} id="hello">
+      <div className="landing-page" id="hello">
         <Typewriter />
       </div>
       <Layout home>

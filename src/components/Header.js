@@ -47,7 +47,6 @@ export function Header({ home }) {
   };
 
   const headerClassNames = cx('sidenav-default', {
-    ['dark-header']: theme === 'g100',
     ['is-sticky']: headerPostition === 0,
     ['no-scroll']: !home,
     ['slide-in']: hide,

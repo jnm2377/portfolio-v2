@@ -1,0 +1,67 @@
+@use '@carbon/react';
+
+$yellow: #fdf477;
+$lilac: #deadfa;
+$sky: #c0f4ff;
+$navy: #031742;
+$teal: #02403a;
+
+// Carbon emits component defaults inside theme(), so set button tokens afterward.
+@mixin portfolio-theme($theme, $accent, $field) {
+  @include react.theme($theme);
+
+  --cds-button-primary: #{$yellow};
+  --cds-button-primary-hover: #{rgba($yellow, 0.8)};
+  --cds-button-primary-active: #{rgba($yellow, 0.9)};
+  --cds-field-01: #{$field};
+  --cds-border-strong-01: #{$accent};
+  --portfolio-accent: #{$accent};
+  --portfolio-tile-two: var(--portfolio-highlight);
+  --portfolio-on-yellow: black;
+}
+
+// ThemePreference sets the document attribute. Carbon Theme resets tokens locally.
+:root,
+.cds--g10 {
+  @include portfolio-theme(react.$g10, $lilac, rgba(black, 0.1));
+
+  --portfolio-gradient: linear-gradient(90deg, #{$lilac}, #{$sky});
+  --portfolio-nav: #f0d5ff;
+  --portfolio-nav-text: black;
+  --portfolio-contact: #f8f1fc;
+  --portfolio-back: #{rgba($sky, 0.7)};
+  --portfolio-dot-selected: pink;
+  --portfolio-tile-one: #{rgba($sky, 0.7)};
+  --portfolio-tile-one-hover: #{rgba($sky, 0.85)};
+  --portfolio-highlight: #{rgba($yellow, 0.7)};
+  --portfolio-tile-two-hover: #{rgba($yellow, 0.85)};
+  --portfolio-tile-three: #{rgba($lilac, 0.7)};
+  --portfolio-tile-three-hover: #{rgba($lilac, 0.85)};
+  --portfolio-tile-four: #{react.$layer-01};
+  --portfolio-tile-four-hover: #f9f7f7;
+}
+
+[data-carbon-theme='g100'],
+.cds--g100 {
+  @include portfolio-theme(react.$g100, #2c827a, rgba(white, 0.1));
+
+  --portfolio-gradient: linear-gradient(90deg, #{$navy}, #{$teal});
+  --portfolio-nav: #{react.$background};
+  --portfolio-nav-text: white;
+  --portfolio-contact: #{react.$layer-01};
+  --portfolio-back: #{$teal};
+  --portfolio-dot-selected: #a7135d;
+  --portfolio-tile-one: #{react.$background};
+  --portfolio-tile-one-hover: #{rgba(#161616, 0.7)};
+  --portfolio-highlight: #{$yellow};
+  --portfolio-tile-two-hover: #{rgba($yellow, 0.9)};
+  --portfolio-tile-three: #{$teal};
+  --portfolio-tile-three-hover: #{rgba($teal, 0.7)};
+  --portfolio-tile-four: #{$navy};
+  --portfolio-tile-four-hover: #{rgba($navy, 0.6)};
+}
+
+// Keep other Carbon controls' text-on-color unchanged.
+.cds--btn--primary {
+  --cds-text-on-color: var(--portfolio-on-yellow);
+}

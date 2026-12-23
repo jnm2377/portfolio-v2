@@ -1,0 +1,46 @@
+@use '@carbon/react/scss/theme' as *;
+
+html {
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body,
+.cds--content,
+.theme-section {
+  background: $layer-01;
+  color: $text-primary;
+}
+
+.cds--css-grid {
+  max-width: 100%;
+  padding: 0;
+}
+
+.cds--css-grid-column {
+  margin: 0;
+}
+
+.cds--content {
+  padding: 0;
+}
+
+.main-content {
+  margin: auto;
+}
+
+.homepage-section {
+  padding-top: 4rem;
+}
+
+.center-content {
+  max-width: 50rem;
+  margin: auto;
+  padding: 2rem;
+}
+
+// adds a scroll margin to the top of each section so that when you click a link in the header, the section title is not hidden behind the sticky header
+.section-content {
+  scroll-margin-top: 80px;
+}
