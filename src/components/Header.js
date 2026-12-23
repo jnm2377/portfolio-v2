@@ -29,15 +29,29 @@ export function Header({ home }) {
   const closeBtnRef = useRef();
 
   const Link = ({ children, href, ...rest }) => {
-    const router = useRouter();
     return (
-      <a // eslint-disable-line jsx-a11y/anchor-is-valid
-        href="#"
+      <a
+        href={href}
         {...rest}
-        onClick={(e) => {
+        onClick={async (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+            return;
+          }
+
           e.preventDefault();
-          router.push(href);
           setHide(false);
+          const [, sectionId] = href.split('#');
+          if (!sectionId) {
+            return router.push(href);
+          }
+
+          // Avoid resetting to the top when the section is already in view.
+          const navigated = await router.push(href, undefined, {
+            scroll: false,
+          });
+          if (navigated) {
+            document.getElementById(sectionId)?.scrollIntoView();
+          }
         }}
       >
         {children}
@@ -52,7 +66,9 @@ export function Header({ home }) {
   });
 
   useEffect(() => {
-    closeBtnRef.current.focus();
+    if (hide) {
+      closeBtnRef.current.focus({ preventScroll: true });
+    }
   }, [hide]);
 
   useEffect(() => {
