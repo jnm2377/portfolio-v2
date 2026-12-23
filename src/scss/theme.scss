@@ -50,7 +50,7 @@ $teal: #02403a;
   --portfolio-nav-text: white;
   --portfolio-contact: #{react.$layer-01};
   --portfolio-back: #{$teal};
-  --portfolio-dot-selected: #a7135d;
+  --portfolio-dot-selected: #a7135d; // color for selected dot in carousel
   --portfolio-tile-one: #{react.$background};
   --portfolio-tile-one-hover: #{rgba(#161616, 0.7)};
   --portfolio-highlight: #{$yellow};
