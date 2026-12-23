@@ -270,7 +270,8 @@ a.cds--header__name:hover {
 // portfolio tiles
 // -----------------
 .portfolio-tile:focus,
-.portfolio-tile:active {
+.portfolio-tile:active,
+.portfolio-tile:hover {
   outline: 2px solid $text-primary;
   outline-offset: -6px;
 }
@@ -286,6 +287,7 @@ a.cds--header__name:hover {
   background: rgba(253, 244, 119, 0.7);
   &:hover {
     background: rgba(253, 244, 119, 0.85);
+    outline: 2px solid black;
   }
 
   &:focus {
@@ -344,7 +346,17 @@ a.cds--header__name:hover {
   position: absolute;
   bottom: 0;
   font-style: italic;
-  transition: bottom 200ms ease;
+}
+
+.blog-post-description {
+  font-style: italic;
+  max-width: 70%;
+  padding-top: 8px;
+
+  @media screen and (max-width: 950px) {
+    max-width: 100%;
+    font-size: 14px;
+  }
 }
 
 // -----------------

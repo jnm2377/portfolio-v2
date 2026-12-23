@@ -197,6 +197,12 @@ export default function BlogIndex({ posts }) {
                             {post.data.spanishTitle}
                           </Translator>
                         </h4>
+                        <p className="blog-post-description">
+                          <Translator>
+                            {post.data.description}
+                            {post.data.spanishDescription}
+                          </Translator>
+                        </p>
                         <p className="blog-post-date">
                           <Translator>
                             {post.data.date}
