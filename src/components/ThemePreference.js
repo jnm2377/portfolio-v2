@@ -1,5 +1,5 @@
 import { GlobalTheme } from '@carbon/react';
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemePreferenceContext = createContext();
 

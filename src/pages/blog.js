@@ -1,12 +1,5 @@
 /* eslint-disable react/forbid-component-props */
-import {
-  Grid,
-  Column,
-  ClickableTile,
-  Layer,
-  AspectRatio,
-  Stack,
-} from '@carbon/react';
+import { Grid, Column, ClickableTile, Layer, AspectRatio } from '@carbon/react';
 import { LogoMedium } from '@carbon/react/icons';
 import Layout from '../components/Layout';
 import fs from 'fs';
@@ -17,7 +10,7 @@ import { postFiles } from '../utils/mdxUtils';
 import Translator from '../components/Translator';
 import NewsletterForm from '../components/Newsletter';
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 const decodeHtmlEntities = (str) => {
   const entities = {

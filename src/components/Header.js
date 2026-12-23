@@ -2,7 +2,6 @@ import {
   Button,
   HeaderContainer,
   Header as CarbonHeader,
-  SkipToContent,
   HeaderMenuButton,
   HeaderName,
   HeaderNavigation,

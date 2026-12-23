@@ -1,7 +1,6 @@
 /* eslint-disable react/forbid-component-props */
 import Layout from '../components/Layout';
 import Typewriter from '../components/Typewriter';
-import { useLanguagePreference } from '../components/LanguagePreference';
 import {
   Layer,
   ClickableTile,

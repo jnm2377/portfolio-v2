@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-// const words = ["Developer", "Programmer."];
+import { useState, useEffect } from 'react';
 
 export default function Typewriter({
   words = [
