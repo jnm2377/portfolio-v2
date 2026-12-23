@@ -12,9 +12,8 @@ import Layout from '../components/Layout';
 import fs from 'fs';
 import matter from 'gray-matter';
 import Link from 'next/link';
-import path from 'path';
 import cx from 'classnames';
-import { postFilePaths, POSTS_PATH } from '../utils/mdxUtils';
+import { postFiles } from '../utils/mdxUtils';
 import Translator from '../components/Translator';
 import NewsletterForm from '../components/Newsletter';
 
@@ -177,9 +176,9 @@ export default function BlogIndex({ posts }) {
           {posts.map(
             (post, i) =>
               post.data.hidden !== true && (
-                <Column lg={8} md={4} sm={4} key={post.filePath}>
+                <Column lg={8} md={4} sm={4} key={post.slug}>
                   <Link
-                    as={`/blog/${post.filePath.replace(/\.mdx?$/, '')}`}
+                    as={`/blog/${post.slug}`}
                     href={`/blog/[slug]`}
                     className="blog-post-link"
                     passHref
@@ -299,17 +298,14 @@ export default function BlogIndex({ posts }) {
 }
 
 export function getStaticProps() {
-  const posts = postFilePaths.map((filePath) => {
-    const fileFolder = filePath.replace(/\.mdx?$/, '');
-    const source = fs.readFileSync(
-      path.join(POSTS_PATH, fileFolder, `${filePath}.mdx`)
-    );
+  const posts = postFiles.map(({ slug, filePath }) => {
+    const source = fs.readFileSync(filePath);
     const { content, data } = matter(source);
 
     return {
       content,
       data,
-      filePath,
+      slug,
     };
   });
 
