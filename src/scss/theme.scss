@@ -25,6 +25,7 @@ $teal: #02403a;
 .cds--g10 {
   @include portfolio-theme(react.$g10, $lilac, rgba(black, 0.1));
 
+  --portfolio-image-placeholder: #{$lilac};
   --portfolio-gradient: linear-gradient(90deg, #{$lilac}, #{$sky});
   --portfolio-nav: #f0d5ff;
   --portfolio-nav-text: black;
@@ -45,6 +46,7 @@ $teal: #02403a;
 .cds--g100 {
   @include portfolio-theme(react.$g100, #2c827a, rgba(white, 0.1));
 
+  --portfolio-image-placeholder: #{$navy};
   --portfolio-gradient: linear-gradient(90deg, #{$navy}, #{$teal});
   --portfolio-nav: #{react.$background};
   --portfolio-nav-text: white;
