@@ -1,10 +1,19 @@
 import fs from 'fs';
 import path from 'path';
 
-// POSTS_PATH is useful when you want to get the path to a specific file
-export const POSTS_PATH = path.join(process.cwd(), 'src', 'posts');
+const postsPath = path.join(process.cwd(), 'src', 'posts');
 
-// postFilePaths is the list of all mdx files inside the POSTS_PATH directory
-export const postFilePaths = fs.readdirSync(POSTS_PATH);
-// Only include md(x) files
-// .filter((path) => /\.mdx?$/.test(path));
+export const postFiles = fs
+  .readdirSync(postsPath, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .flatMap(({ name }) => {
+    const directory = path.join(postsPath, name);
+    return fs
+      .readdirSync(directory)
+      .filter((file) => file.endsWith('.mdx'))
+      .map((file) => {
+        const filePath = path.join(directory, file);
+        const slug = path.basename(file, '.mdx');
+        return { slug, filePath };
+      });
+  });

@@ -5,8 +5,7 @@ import { serialize } from 'next-mdx-remote/serialize';
 import { MDXRemote } from 'next-mdx-remote';
 import fs from 'fs';
 import matter from 'gray-matter';
-import path from 'path';
-import { postFilePaths, POSTS_PATH } from '../../utils/mdxUtils';
+import { postFiles } from '../../utils/mdxUtils';
 import PostBackClick from '../../components/PostBackClick';
 import Image from '../../components/markdown/Image';
 import rehypeImgSize from 'rehype-img-size';
@@ -136,8 +135,11 @@ export default function PostPage({ source, frontMatter }) {
 }
 
 export const getStaticProps = async ({ params }) => {
-  const postFilePath = path.join(POSTS_PATH, params.slug, `${params.slug}.mdx`);
-  const source = fs.readFileSync(postFilePath);
+  const post = postFiles.find(({ slug }) => slug === params.slug);
+  if (!post) {
+    return { notFound: true };
+  }
+  const source = fs.readFileSync(post.filePath);
 
   const { content, data } = matter(source);
 
@@ -159,11 +161,7 @@ export const getStaticProps = async ({ params }) => {
 };
 
 export const getStaticPaths = async () => {
-  const paths = postFilePaths
-    // Remove file extensions for page paths
-    .map((path) => path.replace(/\.mdx?$/, ''))
-    // Map the path into the static paths object required by Next.js
-    .map((slug) => ({ params: { slug } }));
+  const paths = postFiles.map(({ slug }) => ({ params: { slug } }));
 
   return {
     paths,
