@@ -68,6 +68,15 @@ const useGetMediumPosts = () => {
 };
 
 export default function BlogIndex({ posts }) {
+  const mediumPosts = useGetMediumPosts();
+
+  useEffect(() => {
+    // The Medium grid can push the form below the initial hash position.
+    if (mediumPosts.length && window.location.hash === '#subscription') {
+      document.getElementById('subscription')?.scrollIntoView();
+    }
+  }, [mediumPosts.length]);
+
   return (
     <Layout>
       <div className="section-content">
@@ -219,7 +228,7 @@ export default function BlogIndex({ posts }) {
           </Translator>
         </div>
         <Grid>
-          {useGetMediumPosts()?.map((post, i) => (
+          {mediumPosts.map((post, i) => (
             <Column lg={8} md={4} sm={4} key={post.pubDate}>
               <ClickableTile
                 href={post.link}
