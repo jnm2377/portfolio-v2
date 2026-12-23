@@ -21,12 +21,14 @@ h4 {
 .portfolio-tile h4 {
   @include type-style('productive-heading-06');
 
-  @media screen and (max-width: 1000px) {
+  @media screen and (max-width: 1100px) {
     @include type-style('productive-heading-04');
+    font-weight: 300;
   }
 
   @media screen and (max-width: 800px) {
     @include type-style('productive-heading-03');
+    font-weight: 300;
   }
 }
 
